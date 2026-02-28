@@ -79,6 +79,12 @@ export default {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
+      boxShadow: {
+        soft: "0 2px 8px rgba(0, 0, 0, 0.06)",
+        elegant: "0 4px 20px rgba(0, 0, 0, 0.08)",
+        premium: "0 10px 30px rgba(0, 0, 0, 0.12)",
+        "inner-soft": "inset 0 1px 2px rgba(0, 0, 0, 0.05)",
+      },
       keyframes: {
         "accordion-down": {
           from: { height: "0", opacity: "0" },

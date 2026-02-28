@@ -50,35 +50,35 @@ const VisionMissionSection = () => {
   };
 
   return (
-    <section ref={sectionRef} className="section-padding bg-background">
+    <section ref={sectionRef} className="py-20 md:py-32 bg-background">
       <div className="container mx-auto px-4">
         {/* Header */}
-        <div className={`text-center max-w-3xl mx-auto mb-12 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <span className="inline-block text-sm font-semibold text-accent uppercase tracking-wider mb-4">
+        <div className={`text-center max-w-3xl mx-auto mb-16 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+          <span className="inline-block text-xs font-bold text-amber uppercase tracking-widest mb-4">
             Our Foundation
           </span>
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-6">
-            Vision, Mission & Quality Policy
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-primary mb-6">
+            Vision & Mission
           </h2>
         </div>
 
         {/* Cards Grid */}
-        <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid md:grid-cols-3 gap-8">
           {cards.map((card, index) => (
             <div 
               key={index}
-              className={`group p-8 bg-card rounded-2xl border border-border hover-lift transition-all duration-700 ${
+              className={`group p-8 bg-card rounded-2xl border border-border shadow-soft hover:shadow-elegant hover:-translate-y-1 transition-all duration-300 ${
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
               }`}
               style={{ transitionDelay: `${index * 100}ms` }}
             >
-              <div className={`w-14 h-14 rounded-xl ${colorClasses[card.color as keyof typeof colorClasses]} flex items-center justify-center mb-6`}>
+              <div className={`w-14 h-14 rounded-xl ${colorClasses[card.color as keyof typeof colorClasses]} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
                 <card.icon className="h-7 w-7" />
               </div>
-              <h3 className="font-display text-2xl font-semibold text-foreground mb-4">
+              <h3 className="font-display text-xl font-bold text-foreground mb-4">
                 {card.title}
               </h3>
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-muted-foreground leading-relaxed text-sm">
                 {card.content}
               </p>
             </div>

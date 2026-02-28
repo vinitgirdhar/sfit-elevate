@@ -21,86 +21,87 @@ const HeroSection = () => {
   return (
     <section 
       ref={sectionRef}
-      className="relative min-h-[85vh] flex items-center justify-center overflow-hidden"
+      className="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-gradient-to-b from-primary to-primary"
     >
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary via-navy to-navy-light">
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_30%_20%,hsl(var(--accent)/0.4),transparent_50%)]" />
-          <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(circle_at_70%_80%,hsl(var(--amber)/0.3),transparent_50%)]" />
-        </div>
-        {/* Subtle geometric pattern */}
-        <div className="absolute inset-0 opacity-5" style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-        }} />
+      {/* Refined Background */}
+      <div className="absolute inset-0">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/95 to-navy" />
+        <div className="absolute top-20 left-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 right-0 w-96 h-96 bg-amber/3 rounded-full blur-3xl" />
       </div>
 
       {/* Content */}
-      <div className="relative container mx-auto px-4 py-16 md:py-20 text-center">
+      <div className="relative container mx-auto px-4 py-20 md:py-28 text-center">
         {/* Achievement Badge */}
         <div 
-          className={`inline-flex items-center gap-2 px-5 py-2.5 mb-8 bg-accent/20 backdrop-blur-sm rounded-full border border-accent/40 transition-all duration-700 ${
+          className={`inline-flex items-center gap-2.5 px-4 py-2 mb-10 bg-white/8 rounded-full border border-white/15 backdrop-blur-md transition-all duration-700 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
           }`}
         >
-          <Award className="h-5 w-5 text-accent" />
-          <span className="text-sm md:text-base font-semibold text-accent tracking-wide">
+          <Award className="h-4 w-4 text-amber" />
+          <span className="text-xs md:text-sm font-medium text-white/90 tracking-normal">
             NAAC A+ Accredited • NBA Approved
           </span>
         </div>
 
         {/* Headline */}
         <h1 
-          className={`font-display text-4xl md:text-6xl lg:text-7xl font-bold text-primary-foreground mb-6 leading-[1.1] transition-all duration-700 delay-100 ${
+          className={`font-display text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-[1.15] transition-all duration-700 delay-100 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
           }`}
         >
-          Shaping Engineers<br />
-          <span className="text-gradient-amber">of Tomorrow</span>
+          Shaping Future<br />
+          <span className="text-amber">Engineers</span>
         </h1>
 
         {/* Subheadline */}
         <p 
-          className={`text-lg md:text-xl text-primary-foreground/80 max-w-2xl mx-auto mb-8 transition-all duration-700 delay-200 ${
+          className={`text-base md:text-lg text-white/75 max-w-2xl mx-auto mb-12 transition-all duration-700 delay-200 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
           }`}
         >
-          Excellence in Engineering Education Since 1999. 
-          Permanently affiliated to University of Mumbai.
+          Excellence in engineering education since 1999. Permanently affiliated to University of Mumbai.
         </p>
 
         {/* CTAs */}
         <div 
-          className={`flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 transition-all duration-700 delay-300 ${
+          className={`flex flex-col sm:flex-row items-center justify-center gap-4 mb-20 transition-all duration-700 delay-300 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
           }`}
         >
           <Button 
             asChild 
             size="lg" 
-            variant="outline" 
-            className="border-white/50 text-white bg-white/10 hover:bg-white/20 hover:border-white px-8 text-base font-semibold backdrop-blur-sm"
+            className="bg-amber hover:bg-amber/90 text-primary px-8 font-semibold rounded-lg transition-all"
           >
             <Link to="/departments">Explore Programs</Link>
+          </Button>
+          <Button 
+            asChild 
+            size="lg" 
+            variant="outline"
+            className="border-white/30 text-white bg-transparent hover:bg-white/10 px-8 font-semibold rounded-lg"
+          >
+            <Link to="/about">Learn More</Link>
           </Button>
         </div>
 
         {/* Stats */}
         <div 
-          className={`grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-4xl mx-auto transition-all duration-700 delay-500 ${
+          className={`grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto transition-all duration-700 delay-500 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
           }`}
         >
           {stats.map((stat, index) => (
             <div 
               key={index}
-              className="group p-5 md:p-6 rounded-2xl bg-primary-foreground/5 backdrop-blur-sm border border-primary-foreground/10 hover:bg-primary-foreground/10 hover:border-accent/30 transition-all duration-300"
+              className="group p-6 md:p-8 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all duration-300"
             >
-              <stat.icon className="h-7 w-7 md:h-8 md:w-8 text-accent mx-auto mb-3 group-hover:scale-110 transition-transform" />
-              <div className="text-2xl md:text-3xl lg:text-4xl font-display font-bold text-primary-foreground mb-1">
+              <stat.icon className="h-8 w-8 text-amber mx-auto mb-3 group-hover:scale-110 transition-transform" />
+              <div className="text-3xl md:text-4xl font-display font-bold text-white mb-1">
                 {stat.value}
               </div>
-              <div className="text-xs md:text-sm text-primary-foreground/70 font-medium">{stat.label}</div>
+              <div className="text-xs md:text-sm text-white/60 font-medium">{stat.label}</div>
             </div>
           ))}
         </div>

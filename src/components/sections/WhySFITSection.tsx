@@ -48,51 +48,47 @@ const WhySFITSection = () => {
   return (
     <section 
       ref={sectionRef} 
-      className="relative section-padding overflow-hidden"
+      className="relative py-20 md:py-32 overflow-hidden"
     >
       {/* Background */}
-      <div className="absolute inset-0 bg-gradient-navy">
-        <div className="absolute inset-0 opacity-10">
-          <img
-            src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1920&q=80"
-            alt=""
-            className="w-full h-full object-cover"
-          />
+      <div className="absolute inset-0 bg-gradient-to-br from-primary via-navy to-primary">
+        <div className="absolute inset-0 opacity-5">
+          <div className="absolute top-20 left-1/4 w-96 h-96 bg-amber/30 rounded-full blur-3xl" />
+          <div className="absolute bottom-20 right-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl" />
         </div>
       </div>
 
       <div className="relative container mx-auto px-4">
         {/* Header */}
-        <div className={`text-center max-w-3xl mx-auto mb-12 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <span className="inline-block text-sm font-semibold text-accent uppercase tracking-wider mb-4">
-            Why Choose Us
+        <div className={`text-center max-w-3xl mx-auto mb-16 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+          <span className="inline-block text-xs font-bold text-amber uppercase tracking-widest mb-4">
+            Why Choose SFIT
           </span>
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-primary-foreground mb-6">
-            Why SFIT?
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-white mb-6">
+            Excellence Redefined
           </h2>
-          <p className="text-primary-foreground/80">
-            Discover what makes St. Francis Institute of Technology the preferred choice 
-            for aspiring engineers.
+          <p className="text-white/75 text-lg">
+            Discover what makes us the preferred choice for aspiring engineers and innovators.
           </p>
         </div>
 
         {/* Features Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {features.map((feature, index) => (
             <div 
               key={index}
-              className={`group p-6 md:p-8 bg-primary-foreground/5 backdrop-blur-sm rounded-2xl border border-primary-foreground/10 hover:bg-primary-foreground/10 hover:border-accent/30 transition-all duration-500 ${
+              className={`group p-7 bg-white/8 backdrop-blur-md rounded-xl border border-white/15 hover:bg-white/12 hover:border-amber/40 transition-all duration-300 ${
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
               }`}
               style={{ transitionDelay: `${index * 100}ms` }}
             >
-              <div className="w-14 h-14 bg-accent/20 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-accent/30 transition-all duration-300">
-                <feature.icon className="h-7 w-7 text-accent" />
+              <div className="w-12 h-12 bg-amber/15 rounded-lg flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                <feature.icon className="h-6 w-6 text-amber" />
               </div>
-              <h3 className="font-display text-xl font-semibold text-primary-foreground mb-3">
+              <h3 className="font-display text-lg font-semibold text-white mb-3">
                 {feature.title}
               </h3>
-              <p className="text-sm text-primary-foreground/70 leading-relaxed">
+              <p className="text-sm text-white/70 leading-relaxed">
                 {feature.description}
               </p>
             </div>

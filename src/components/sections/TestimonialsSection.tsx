@@ -58,15 +58,15 @@ const TestimonialsSection = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="section-padding bg-background">
+    <section ref={sectionRef} className="py-20 md:py-32 bg-background">
       <div className="container mx-auto px-4">
         {/* Header */}
-        <div className={`text-center max-w-3xl mx-auto mb-12 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <span className="inline-block text-sm font-semibold text-accent uppercase tracking-wider mb-4">
+        <div className={`text-center max-w-3xl mx-auto mb-16 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+          <span className="inline-block text-xs font-bold text-amber uppercase tracking-widest mb-4">
             Success Stories
           </span>
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-6">
-            Stakeholders Say
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-primary mb-6">
+            What Our Community Says
           </h2>
         </div>
 
@@ -74,10 +74,10 @@ const TestimonialsSection = () => {
         <div className={`max-w-4xl mx-auto transition-all duration-700 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <div className="relative">
             {/* Main Testimonial */}
-            <div className="bg-card rounded-2xl border border-border p-8 md:p-12">
-              <Quote className="h-12 w-12 text-accent/20 mb-6" />
+            <div className="bg-card rounded-2xl border border-border shadow-soft p-10 md:p-14">
+              <Quote className="h-10 w-10 text-amber/20 mb-6" />
               
-              <p className="text-lg md:text-xl text-foreground leading-relaxed mb-8">
+              <p className="text-lg md:text-xl text-foreground leading-relaxed mb-10">
                 "{testimonials[currentIndex].quote}"
               </p>
 
@@ -85,7 +85,7 @@ const TestimonialsSection = () => {
                 <img
                   src={testimonials[currentIndex].image}
                   alt={testimonials[currentIndex].name}
-                  className="w-14 h-14 rounded-full object-cover"
+                  className="w-14 h-14 rounded-full object-cover ring-2 ring-amber/20"
                 />
                 <div>
                   <h4 className="font-display font-semibold text-foreground">
@@ -99,25 +99,26 @@ const TestimonialsSection = () => {
             </div>
 
             {/* Navigation Buttons */}
-            <div className="flex items-center justify-center gap-4 mt-8">
+            <div className="flex items-center justify-center gap-4 mt-10">
               <button
                 onClick={prevTestimonial}
-                className="p-2 rounded-full bg-muted hover:bg-accent hover:text-accent-foreground transition-colors"
+                className="p-2.5 rounded-lg bg-muted hover:bg-amber hover:text-primary transition-all duration-200 hover:scale-110"
                 aria-label="Previous testimonial"
+                title="Previous"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
 
               {/* Dots */}
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2.5">
                 {testimonials.map((_, index) => (
                   <button
                     key={index}
                     onClick={() => setCurrentIndex(index)}
-                    className={`w-2 h-2 rounded-full transition-all ${
+                    className={`rounded-full transition-all duration-300 ${
                       index === currentIndex 
-                        ? 'w-6 bg-accent' 
-                        : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'
+                        ? 'w-6 h-2 bg-amber' 
+                        : 'w-2 h-2 bg-muted-foreground/30 hover:bg-muted-foreground/50'
                     }`}
                     aria-label={`Go to testimonial ${index + 1}`}
                   />
@@ -126,8 +127,9 @@ const TestimonialsSection = () => {
 
               <button
                 onClick={nextTestimonial}
-                className="p-2 rounded-full bg-muted hover:bg-accent hover:text-accent-foreground transition-colors"
+                className="p-2.5 rounded-lg bg-muted hover:bg-amber hover:text-primary transition-all duration-200 hover:scale-110"
                 aria-label="Next testimonial"
+                title="Next"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
